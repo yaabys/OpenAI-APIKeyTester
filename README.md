@@ -181,15 +181,3 @@ delay = 1.0  # Increase to 1 second
 ## 📄 License
 
 This script is free to use for educational and testing purposes.
-
-## 🤝 Contributions
-
-Improvements are welcome! Some ideas:
-- Export to CSV/JSON
-- Parallel validation (careful with rate limits)
-- Verify more endpoints
-- Show limit/usage information
-
----
-
-**Created with ❤️ to validate API keys efficiently**
