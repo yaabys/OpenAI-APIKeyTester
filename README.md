@@ -1,5 +1,5 @@
 # OpenAI-APIKeyTester
-Automatic OpenAI API key validator with rate-limit handling and reporting
+Automatic OpenAI API key massive validator with rate-limit handling and reporting
 
 # OpenAI API Key Validator
 
