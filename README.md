@@ -1,194 +1,195 @@
 # OpenAI-APIKeyTester
 Automatic OpenAI API key validator with rate-limit handling and reporting
-# Validador de API Keys de OpenAI
 
-Script en Python para validar múltiples API keys de OpenAI de forma automática.
+# OpenAI API Key Validator
 
-## 📋 Descripción
+Python script to automatically validate multiple OpenAI API keys.
 
-Este script valida API keys de OpenAI haciendo peticiones al endpoint `/v1/models` de la API. Para cada key verifica:
-- Si la key es válida
-- Cuántos modelos tiene disponibles
-- Manejo de errores (timeouts, rate limits, etc.)
+## 📋 Description
 
-## 🚀 Instalación
+This script validates OpenAI API keys by making requests to the `/v1/models` API endpoint. For each key, it verifies:
+- Whether the key is valid
+- How many models are available
+- Error handling (timeouts, rate limits, etc.)
 
-### Requisitos
+## 🚀 Installation
 
-- Python 3.6 o superior
-- Librería `requests`
+### Requirements
 
-### Instalar dependencias
+- Python 3.6 or higher
+- `requests` library
+
+### Install dependencies
 
 ```bash
 pip install requests
 ```
 
-o si usas pip3:
+or if you use pip3:
 
 ```bash
 pip3 install requests
 ```
 
-## 💻 Uso
+## 💻 Usage
 
-### Opción 1: Usar las keys incluidas en el script
+### Option 1: Use the keys included in the script
 
-Simplemente ejecuta el script:
+Simply run the script:
 
 ```bash
 python validar_keys_openai.py
 ```
 
-o
+or
 
 ```bash
 python3 validar_keys_openai.py
 ```
 
-### Opción 2: Usar un archivo con tus keys
+### Option 2: Use a file with your keys
 
-1. Crea un archivo de texto con tus API keys (una por línea):
+1. Create a text file with your API keys (one per line):
 
 ```
-sk-tu-primera-key-aqui
-sk-tu-segunda-key-aqui
-sk-tu-tercera-key-aqui
+sk-your-first-key-here
+sk-your-second-key-here
+sk-your-third-key-here
 ```
 
-2. Ejecuta el script pasando el archivo como argumento:
+2. Run the script passing the file as an argument:
 
 ```bash
-python validar_keys_openai.py mis_keys.txt
+python validar_keys_openai.py my_keys.txt
 ```
 
-### Ejemplo con el archivo incluido
+### Example with included file
 
 ```bash
 python validar_keys_openai.py keys_ejemplo.txt
 ```
 
-## 📊 Salida del Script
+## 📊 Script Output
 
-El script muestra:
+The script displays:
 
-1. **Progreso en tiempo real**: Muestra cada key siendo validada con su resultado
-2. **Resumen final**: Estadísticas de keys válidas e inválidas
-3. **Archivo de resultados**: Genera `resultados_validacion.txt` con todos los detalles
+1. **Real-time progress**: Shows each key being validated with its result
+2. **Final summary**: Statistics of valid and invalid keys
+3. **Results file**: Generates `resultados_validacion.txt` with all details
 
-### Ejemplo de salida:
+### Output example:
 
 ```
 OpenAI API Key Validator
-Fecha: 2024-12-18 10:30:00
+Date: 2024-12-18 10:30:00
 
-Validando 50 API keys...
+Validating 50 API keys...
 ================================================================================
 
-[1/50] Validando: sk-abcdef...ef12
-✗ Key inválida o expirada
+[1/50] Validating: sk-abcdef...ef12
+✗ Invalid or expired key
 
-[2/50] Validando: sk-123456...5678
-✗ Key inválida o expirada
+[2/50] Validating: sk-123456...5678
+✗ Invalid or expired key
 
 ...
 
 ================================================================================
 
-RESUMEN DE VALIDACIÓN
+VALIDATION SUMMARY
 
-Total de keys procesadas: 50
-Keys válidas: 2
-Keys inválidas: 48
+Total keys processed: 50
+Valid keys: 2
+Invalid keys: 48
 
-Keys válidas:
-  • sk-abc123...xyz9 - 47 modelos
-  • sk-def456...uvw8 - 45 modelos
+Valid keys:
+  • sk-abc123...xyz9 - 47 models
+  • sk-def456...uvw8 - 45 models
 
 ================================================================================
 
-Resultados guardados en: resultados_validacion.txt
+Results saved to: resultados_validacion.txt
 ```
 
-## ⚙️ Características
+## ⚙️ Features
 
-- ✅ Validación automática de múltiples keys
-- ✅ Manejo de rate limits (con delays entre peticiones)
-- ✅ Manejo de errores de conexión y timeouts
-- ✅ Salida con colores para fácil lectura
-- ✅ Generación de archivo de resultados
-- ✅ Mostrar número de modelos disponibles por key válida
+- ✅ Automatic validation of multiple keys
+- ✅ Rate limit handling (with delays between requests)
+- ✅ Connection error and timeout handling
+- ✅ Colorized output for easy reading
+- ✅ Results file generation
+- ✅ Display number of available models per valid key
 
-## 🔧 Personalización
+## 🔧 Customization
 
-Puedes modificar estos parámetros en el script:
+You can modify these parameters in the script:
 
 ```python
-# Delay entre peticiones (segundos) para evitar rate limits
+# Delay between requests (seconds) to avoid rate limits
 delay = 0.5
 
-# Timeout de peticiones (segundos)
+# Request timeout (seconds)
 timeout = 10
 ```
 
-## ⚠️ Notas Importantes
+## ⚠️ Important Notes
 
-1. **Rate Limits**: El script incluye un delay de 0.5 segundos entre peticiones para evitar rate limits de la API de OpenAI
+1. **Rate Limits**: The script includes a 0.5-second delay between requests to avoid OpenAI API rate limits
 
-2. **Keys de Ejemplo**: Las keys incluidas en el script son ejemplos y NO son válidas. Reemplázalas con tus propias keys.
+2. **Example Keys**: The keys included in the script are examples and are NOT valid. Replace them with your own keys.
 
-3. **Seguridad**: Nunca compartas tus API keys reales públicamente. Este script es para uso personal/interno.
+3. **Security**: Never share your real API keys publicly. This script is for personal/internal use.
 
-4. **Privacidad**: Las keys se muestran ofuscadas en la salida (primeros 10 y últimos 4 caracteres)
+4. **Privacy**: Keys are shown obfuscated in the output (first 10 and last 4 characters)
 
-## 📝 Formato del Archivo de Keys
+## 📝 Keys File Format
 
-El archivo debe contener una key por línea:
+The file should contain one key per line:
 
 ```
-sk-primera-key-completa-aqui
-sk-segunda-key-completa-aqui
-sk-tercera-key-completa-aqui
+sk-first-complete-key-here
+sk-second-complete-key-here
+sk-third-complete-key-here
 ```
 
-- Líneas en blanco son ignoradas
-- Solo se procesan líneas que empiezan con `sk-`
+- Blank lines are ignored
+- Only lines starting with `sk-` are processed
 
-## 🐛 Solución de Problemas
+## 🐛 Troubleshooting
 
 ### Error: ModuleNotFoundError: No module named 'requests'
 
-Instala la librería requests:
+Install the requests library:
 ```bash
 pip install requests
 ```
 
 ### Error: Permission denied
 
-Dale permisos de ejecución al script:
+Give execution permissions to the script:
 ```bash
 chmod +x validar_keys_openai.py
 ```
 
-### Rate Limit alcanzado
+### Rate Limit reached
 
-Si ves muchos errores de rate limit, aumenta el delay:
+If you see many rate limit errors, increase the delay:
 ```python
-delay = 1.0  # Aumentar a 1 segundo
+delay = 1.0  # Increase to 1 second
 ```
 
-## 📄 Licencia
+## 📄 License
 
-Este script es de uso libre para propósitos educativos y de testing.
+This script is free to use for educational and testing purposes.
 
-## 🤝 Contribuciones
+## 🤝 Contributions
 
-¿Mejoras? ¡Son bienvenidas! Algunas ideas:
-- Exportar a CSV/JSON
-- Validación paralela (con cuidado del rate limit)
-- Verificar más endpoints
-- Mostrar información de límites/usage
+Improvements are welcome! Some ideas:
+- Export to CSV/JSON
+- Parallel validation (careful with rate limits)
+- Verify more endpoints
+- Show limit/usage information
 
 ---
 
-**Creado con ❤️ para validar API keys de forma eficiente**
+**Created with ❤️ to validate API keys efficiently**
